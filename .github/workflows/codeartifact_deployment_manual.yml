@@ -1,0 +1,39 @@
+name: Manually Publish Python Package to CodeArtifact
+on: workflow_dispatch
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # Required for OIDC
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::501399441218:role/socketconsole-github-actions-role
+          aws-region: us-east-2
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install setuptools wheel twine build
+
+      - name: Build package
+        run: python -m build
+
+      - name: Get CodeArtifact auth token and set environment variables
+        run: |
+          # Get temporary auth token and set PIP_INDEX_URL and TWINE_REPOSITORY_URL
+          export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain nasuni-artifacts --domain-owner 501399441218 --query authorizationToken --output text)
+          echo "PIP_INDEX_URL=https://nasuni-artifacts-501399441218.d.codeartifact.us-east-2.amazonaws.com" >> $GITHUB_ENV
+          echo "TWINE_USERNAME=aws" >> $GITHUB_ENV
+          echo "TWINE_PASSWORD=$CODEARTIFACT_AUTH_TOKEN" >> $GITHUB_ENV
+          echo "TWINE_REPOSITORY_URL=https://nasuni-artifacts-501399441218.d.codeartifact.us-east-2.amazonaws.com" >> $GITHUB_ENV
+
+      # - name: Check python dist
+      #   run:  twine check dist/*
+      - name: Publish package to AWS CodeArtifact
+        run: twine upload --repository codeartifact dist/*
