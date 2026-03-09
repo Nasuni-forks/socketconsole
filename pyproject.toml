@@ -1,0 +1,6 @@
+[project]
+name = "socketconsole"
+version = "0.1.2"
+description = "Unix socket access to python thread dump"
+requires-python = ">=3.8"
+license = {file = "LICENSE"}
