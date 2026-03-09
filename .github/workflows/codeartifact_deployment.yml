@@ -17,7 +17,7 @@ jobs:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::501399441218:role/cicd-us-east-2-dev-nasuni-artifacts
+          role-to-assume: arn:aws:iam::501399441218:role/socketconsole-github-actions-role
           aws-region: us-east-2
 
       - name: Install dependencies
