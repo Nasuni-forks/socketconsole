@@ -3,4 +3,15 @@ name = "socketconsole"
 version = "0.1.2"
 description = "Unix socket access to python thread dump"
 requires-python = ">=3.8"
-license = {file = "LICENSE"}
+license = "BSD"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Adam Lowry", email = "adam@therobots.org"},
+]
+maintainers = [
+  {name = "Jeff Ippolito", email = "jippolito@nasuni.com"}
+]
+readme = {file = "README.rst", content-type = "text/x-rst"}
+
+[project.scripts]
+socketreader = "socketconsole:main"
