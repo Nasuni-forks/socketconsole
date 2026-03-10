@@ -3,8 +3,7 @@ name = "socketconsole"
 version = "0.1.2"
 description = "Unix socket access to python thread dump"
 requires-python = ">=3.8"
-license = "BSD"
-license-files = ["LICENSE"]
+license = { file = "LICENSE" }
 authors = [
   {name = "Adam Lowry", email = "adam@therobots.org"},
 ]
